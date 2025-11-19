@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" type="text/css" href="/static/css/game.css">
+		<title>游戏</title>
+	</head>
+	<body>
+		<div>
+			<div class="ele01" id="chat_window"></div>
+			<div class="ele01" id="player_list">
+				<table id="player_list_table"></table>
+			</div>
+		</div>
+		<div id="div_time">
+			<span id="status_name"></span>
+			<span id="time_left"></span>
+		</div>
+		<div>
+			<textarea id="inputtext" maxlength="255"></textarea>
+		</div>
+		<div>
+			<button id="sendmsg_button" onclick="sendmsg()">发送</button>
+			<button id="skipssg_button" onclick="skipssg()" disabled>跳过</button>
+			<button id="ready_button" onclick="ready()">准备</button>
+		</div>
+		<div><span id="warning_text"></span></div>
+		<div>
+			<a href="/help">帮助页面</a>
+			<!-- <a href="/replay">游戏回放</a> -->
+			<a href="/bxck">版型查看</a>
+			<a href="https://github.com/846642391/awalong_server">GitHub</a>
+		</div>
+		<div class="modal" id="modal_choose_player">
+			<div class="modal-content">
+				<div>
+					<span>请选择上车玩家(需要</span>
+					<span id="need_player_count"></span>
+					<span>人)</span>
+					<ul id="ul_chs">
+						<!-- <li>
+							<input type="checkbox" id="c_{PLAYER_INDEX}">
+							<span id="s_{PLAYER_INDEX}"></span>
+						</li> -->
+					</ul>
+				</div>
+				<div>
+					<button onclick="choose_player()">确定</button>
+				</div>
+			</div>
+		</div>
+		<div class="modal" id="modal_vote_day">
+			<div class="modal-content">
+				<div>
+					<span>是否同意本车队</span>
+				</div>
+				<div>
+					<button onclick="vote_day_agree()">同意</button>
+					<button onclick="vote_day_disagree()">拒绝</button>
+				</div>
+				<div>
+					<span>当同意票超过半数时,发车才能成功.</span>
+				</div>
+			</div>
+		</div>
+		<div class="modal" id="modal_vote_night">
+			<div class="modal-content">
+				<div>
+					<span>是否同意完成任务</span>
+				</div>
+				<div>
+					<button onclick="vote_night_agree()">同意</button>
+					<button onclick="vote_night_disagree()">拒绝</button>
+				</div>
+				<div>
+					<span>蓝方玩家只能选择同意.</span>
+					<br>
+					<span>只要有一票为拒绝,任务就会失败.</span>
+				</div>
+			</div>
+		</div>
+		<div class="modal" id="modal_kill_player">
+			<div class="modal-content">
+				<div>
+					<span>请选择击杀目标</span>
+					<ul id="ul_chs2">
+						<!-- <li>
+							<input type="checkbox" id="c_{PLAYER_INDEX}">
+							<span id="s_{PLAYER_INDEX}"></span>
+						</li> -->
+					</ul>
+				</div>
+				<div>
+					<button onclick="choose_player_kill()">确定</button>
+				</div>
+				<div>
+					<span>选择一名玩家击杀,若成功击杀梅林则游戏胜利,若击杀错误或未击杀则游戏失败</span>
+				</div>
+			</div>
+		</div>
+		<script type="text/javascript" src="/static/js/jquery.js"></script>
+		<script type="text/javascript" src="/static/js/game.js"></script>
+	</body>
+</html>
